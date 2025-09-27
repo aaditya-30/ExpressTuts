@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Express.js Routing & Middleware Demo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Express.js Routing & Middleware Demo</h1>
+            <p>A comprehensive demonstration of routing, middleware, and RESTful APIs in Express.js</p>
+        </header>
+
+        <nav class="nav-tabs">
+            <button class="tab-button active" onclick="openTab(event, 'concepts')">Concepts</button>
+            <button class="tab-button" onclick="openTab(event, 'routing')">Routing</button>
+            <button class="tab-button" onclick="openTab(event, 'middleware')">Middleware</button>
+            <button class="tab-button" onclick="openTab(event, 'restapi')">REST API</button>
+            <button class="tab-button" onclick="openTab(event, 'demo')">Live Demo</button>
+        </nav>
+
+        <!-- Concepts Tab -->
+        <div id="concepts" class="tab-content active">
+            <section class="concept-section">
+                <h2>What is Express.js?</h2>
+                <div class="concept-card">
+                    <p><strong>Express.js</strong> is a minimal and flexible Node.js web application framework that provides a robust set of features for web and mobile applications. It's designed for building web applications and APIs quickly and efficiently.</p>
+                    
+                    <h3>Key Features:</h3>
+                    <ul>
+                        <li><strong>Routing:</strong> Define how an application responds to client requests</li>
+                        <li><strong>Middleware:</strong> Functions that execute during request-response cycle</li>
+                        <li><strong>Template engines:</strong> Support for various templating engines</li>
+                        <li><strong>Static file serving:</strong> Serve static assets like images, CSS, JS</li>
+                        <li><strong>Error handling:</strong> Built-in error handling mechanisms</li>
+                    </ul>
+fjsdk;lajfkl;sad
+                <h2>Routing in Express.js</h2>
+                <div class="concept-card">
+                    <p><strong>Routing</strong> refers to how an application's endpoints (URIs) respond to client requests. Express routing allows you to define different routes for different HTTP methods and URL patterns.</p>
+                    
+                    <h3>Route Components:</h3>
+                    <ul>
+                        <li><strong>HTTP Method:</strong> GET, POST, PUT, DELETE, etc.</li>
+                        <li><strong>Path:</strong> URL pattern like '/users/:id'</li>
+                        <li><strong>Handler:</strong> Function that executes when route matches</li>
+                    </ul>
+
+                    <h3>Route Types:</h3>
+                    <ul>
+                        <li><strong>Basic Routes:</strong> Simple string paths</li>
+                        <li><strong>Route Parameters:</strong> Dynamic segments like :id</li>
+                        <li><strong>Query Parameters:</strong> ?name=value pairs</li>
+                        <li><strong>Wildcard Routes:</strong> Pattern matching</li>
+                        <li><strong>Router Modules:</strong> Organized route groups</li>
+                    </ul>
+                </div>
+
+                <h2>Middleware in Express.js</h2>
+                <div class="concept-card">
+                    <p><strong>Middleware</strong> functions have access to the request (req), response (res), and next middleware function. They can execute code, modify request/response objects, end request-response cycle, or call next middleware.</p>
+                    
+                    <h3>Middleware Types:</h3>
+                    <ul>
+                        <li><strong>Application-level:</strong> Bound to app instance with app.use()</li>
+                        <li><strong>Router-level:</strong> Bound to router instance</li>
+                        <li><strong>Error-handling:</strong> Special 4-parameter middleware</li>
+                        <li><strong>Built-in:</strong> Express built-in middleware like express.static</li>
+                        <li><strong>Third-party:</strong> External middleware packages</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+
+        <!-- Routing Tab -->
+        <div id="routing" class="tab-content">
+            <section class="demo-section">
+                <h2>Routing Examples</h2>
+                
+                <div class="example-card">
+
+
+                    
+                    <h3>Basic Routes</h3>
+                    <pre><code>app.get('/', (req, res) => {
+    res.send('Hello World!');
+});
+
+app.post('/users', (req, res) => {
+    res.json({ message: 'User created' });
+});</code></pre>
+                </div>
+
+                <div class="example-card">
+                    <h3>Route Parameters</h3>
+                    <pre><code>app.get('/users/:id', (req, res) => {
+    const { id } = req.params;
+    res.json({ userId: id });
+});
+
+// Multiple parameters
+app.get('/users/:userId/posts/:postId', (req, res) => {
+    const { userId, postId } = req.params;
+    res.json({ userId, postId });
+});</code></pre>
+                    <div class="test-buttons">
+                        <button onclick="testRoute('/hello/John')">Test: /hello/John</button>
+                        <button onclick="testRoute('/users/1/posts/5')">Test: /users/1/posts/5</button>
+                    </div>
+                </div>
+
+                <div class="example-card">
+                    <h3>Query Parameters</h3>
+                    <pre><code>app.get('/search', (req, res) => {
+    const { q, limit, page } = req.query;
+    res.json({ query: q, limit, page });
+});</code></pre>
+                    <div class="test-buttons">
+                        <button onclick="testRoute('/search?q=express&limit=10&page=1')">Test Search</button>
+                    </div>
+                </div>
+
+                <div class="example-card">
+                    <h3>Route Chaining</h3>
+                    <pre><code>app.route('/book')
+    .get((req, res) => res.send('Get a book'))
+    .post((req, res) => res.send('Add a book'))
+    .put((req, res) => res.send('Update a book'));</code></pre>
+                </div>
+
+                <div class="example-card">
+                    <h3>Express Router</h3>
+                    <pre><code>const router = express.Router();
+
+router.get('/', (req, res) => {
+    res.send('Admin home');
+});
+
+router.get('/users', (req, res) => {
+    res.json({ users: [] });
+});
+
+app.use('/admin', router);</code></pre>
+                </div>
+            </section>
+        </div>
+
+        <!-- Middleware Tab -->
+        <div id="middleware" class="tab-content">
+            <section class="demo-section">
+                <h2>Middleware Examples</h2>
+                
+                <div class="example-card">
+                    <h3>Application-level Middleware</h3>
+                    <pre><code>// Logger middleware
+app.use((req, res, next) => {
+    console.log(`${req.method} ${req.path}`);
+    next();
+});
+
+// Authentication middleware
+const authenticateUser = (req, res, next) => {
+    const token = req.headers['authorization'];
+    if (!token) {
+        return res.status(401).json({ error: 'No token' });
+    }
+    next();
+};</code></pre>
+                </div>
+
+                <div class="example-card">
+                    <h3>Built-in Middleware</h3>
+                    <pre><code>// Parse JSON bodies
+app.use(express.json());
+
+// Parse URL-encoded bodies
+app.use(express.urlencoded({ extended: true }));
+
+// Serve static files
+app.use(express.static('public'));</code></pre>
+                </div>
+
+                <div class="example-card">
+                    <h3>Route-specific Middleware</h3>
+                    <pre><code>app.get('/protected', authenticateUser, (req, res) => {
+    res.json({ message: 'Protected data' });
+});
+
+// Multiple middleware
+app.post('/posts', [authenticateUser, validatePost], (req, res) => {
+    res.json({ message: 'Post created' });
+});</code></pre>
+                    <div class="test-buttons">
+                        <button onclick="testProtectedRoute()">Test Protected Route</button>
+                        <button onclick="testWithAuth()">Test with Auth Token</button>
+                    </div>
+                </div>
+
+                <div class="example-card">
+                    <h3>Error Handling Middleware</h3>
+                    <pre><code>app.use((err, req, res, next) => {
+    console.error(err.stack);
+    res.status(500).json({ 
+        error: 'Something went wrong!' 
+    });
+});</code></pre>
+                </div>
+            </section>
+        </div>
+
+        <!-- REST API Tab -->
+        <div id="restapi" class="tab-content">
+            <section class="demo-section">
+                <h2>RESTful API Examples</h2>
+                
+                <div class="example-card">
+                    <h3>Users API</h3>
+                    <div class="api-endpoint">
+                        <span class="method get">GET</span>
+                        <span class="path">/api/users</span>
+                        <span class="description">Get all users</span>
+                    </div>
+                    <div class="api-endpoint">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/users</span>
+                        <span class="description">Create a new user</span>
+                    </div>
+                    <div class="api-endpoint">
+                        <span class="method get">GET</span>
+                        <span class="path">/api/users/:id</span>
+                        <span class="description">Get user by ID</span>
+                    </div>
+                    <div class="api-endpoint">
+                        <span class="method put">PUT</span>
+                        <span class="path">/api/users/:id</span>
+                        <span class="description">Update user</span>
+                    </div>
+                    <div class="api-endpoint">
+                        <span class="method delete">DELETE</span>
+                        <span class="path">/api/users/:id</span>
+                        <span class="description">Delete user</span>
+                    </div>
+                </div>
+
+                <div class="example-card">
+                    <h3>Posts API (with Authentication)</h3>
+                    <div class="api-endpoint">
+                        <span class="method get">GET</span>
+                        <span class="path">/api/posts</span>
+                        <span class="description">Get all posts</span>
+                    </div>
+                    <div class="api-endpoint">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/posts</span>
+                        <span class="description">Create post (requires auth)</span>
+                    </div>
+                </div>
+
+                <div class="example-card">
+                    <h3>API Code Example</h3>
+                    <pre><code>app.route('/api/users')
+    .get((req, res) => {
+        res.json({ success: true, data: users });
+    })
+    .post((req, res) => {
+        const { name, email } = req.body;
+        const newUser = { id: generateId(), name, email };
+        users.push(newUser);
+        res.status(201).json({ success: true, data: newUser });
+    });
+
+app.route('/api/users/:id')
+    .get((req, res) => {
+        const user = users.find(u => u.id === parseInt(req.params.id));
+        if (!user) return res.status(404).json({ error: 'User not found' });
+        res.json({ success: true, data: user });
+    })
+    .put((req, res) => {
+        // Update user logic
+    })
+    .delete((req, res) => {
+        // Delete user logic
+    });</code></pre>
+                </div>
+            </section>
+        </div>
+
+        <!-- Live Demo Tab with TABBED OPERATIONS -->
+<div id="demo" class="tab-content">
+    <section class="demo-section">
+        <h2>Live API Demo</h2>
+        
+        <div class="demo-card">
+            <h3>Users Management</h3>
+            
+            <!-- User Operation Tabs -->
+            <nav class="operation-tabs">
+                <button class="operation-tab-button active" onclick="openOperationTab(event, 'user-view-all')">View All</button>
+                <button class="operation-tab-button" onclick="openOperationTab(event, 'user-view-one')">View One</button>
+                <button class="operation-tab-button" onclick="openOperationTab(event, 'user-create')">Create</button>
+                <button class="operation-tab-button" onclick="openOperationTab(event, 'user-delete')">Delete</button>
+                <button class="operation-tab-button" onclick="openOperationTab(event, 'user-actions')">Actions</button>
+            </nav>
+
+            <!-- User View All Tab -->
+            <div id="user-view-all" class="operation-content active">
+                <h4>📋 View All Users</h4>
+                <p>Retrieve and display all users in the system.</p>
+                <div class="operation-controls">
+                    <button onclick="getAllUsers()" class="btn btn-primary">Get All Users</button>
+                </div>
+            </div>
+
+            <!-- User View One Tab -->
+            <div id="user-view-one" class="operation-content">
+                <h4>👤 View Single User</h4>
+                <p>Retrieve a specific user by their ID.</p>
+                <div class="operation-form">
+                    <div class="form-group">
+                        <label for="viewUserId">User ID:</label>
+                        <input type="number" id="viewUserId" placeholder="Enter user ID (e.g., 1)" class="form-input" min="1" value="1">
+                    </div>
+                    <div class="operation-controls">
+                        <button onclick="getUserById()" class="btn btn-secondary">Get User</button>
+                        <button onclick="clearViewUserForm()" class="btn btn-light">Clear</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Create Tab -->
+            <div id="user-create" class="operation-content">
+                <h4>➕ Create New User</h4>
+                <p>Add a new user to the system with custom details.</p>
+                <div class="operation-form">
+                    <div class="form-group">
+                        <label for="userName">Name:</label>
+                        <input type="text" id="userName" placeholder="Enter user name" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label for="userEmail">Email:</label>
+                        <input type="email" id="userEmail" placeholder="Enter email address" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label for="userRole">Role:</label>
+                        <select id="userRole" class="form-input">
+                            <option value="user">User</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+                    <div class="operation-controls">
+                        <button onclick="createUserFromForm()" class="btn btn-success">Create User</button>
+                        <button onclick="clearUserForm()" class="btn btn-light">Clear Form</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Delete Tab -->
+            <div id="user-delete" class="operation-content">
+                <h4>🗑️ Delete User</h4>
+                <p>Remove a user from the system. This action cannot be undone.</p>
+                <div class="operation-form delete-operation">
+                    <div class="form-group">
+                        <label for="deleteUserId">User ID to Delete:</label>
+                        <input type="number" id="deleteUserId" placeholder="Enter user ID" class="form-input" min="1">
+                    </div>
+                    <div class="operation-controls">
+                        <button onclick="deleteUserById()" class="btn btn-danger">Delete User</button>
+                        <button onclick="clearDeleteUserForm()" class="btn btn-light">Clear</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Actions Tab -->
+            <div id="user-actions" class="operation-content">
+                <h4>⚡ User Actions</h4>
+                <p>View all users with quick action buttons for easy management.</p>
+                <div class="operation-controls">
+                    <button onclick="displayUsersWithActions()" class="btn btn-info">Load Users with Actions</button>
+                    <button onclick="refreshUserActions()" class="btn btn-light">Refresh</button>
+                </div>
+            </div>
+            
+            <div id="users-result" class="result-box"></div>
+        </div>
+
+        <div class="demo-card">
+            <h3>Posts Management</h3>
+            
+            <!-- Post Operation Tabs -->
+            <nav class="operation-tabs">
+                <button class="operation-tab-button active" onclick="openOperationTab(event, 'post-view-all')">View All</button>
+                <button class="operation-tab-button" onclick="openOperationTab(event, 'post-create')">Create</button>
+                <button class="operation-tab-button" onclick="openOperationTab(event, 'post-create-auth')">Create (Auth)</button>
+                <button class="operation-tab-button" onclick="openOperationTab(event, 'post-delete')">Delete</button>
+                <button class="operation-tab-button" onclick="openOperationTab(event, 'post-actions')">Actions</button>
+            </nav>
+
+            <!-- Post View All Tab -->
+            <div id="post-view-all" class="operation-content active">
+                <h4>📋 View All Posts</h4>
+                <p>Retrieve and display all posts in the system.</p>
+                <div class="operation-controls">
+                    <button onclick="getAllPosts()" class="btn btn-primary">Get All Posts</button>
+                </div>
+            </div>
+
+            <!-- Post Create Tab -->
+            <div id="post-create" class="operation-content">
+                <h4>➕ Create New Post</h4>
+                <p>Add a new post without authentication (public posting).</p>
+                <div class="operation-form">
+                    <div class="form-group">
+                        <label for="postTitle">Title:</label>
+                        <input type="text" id="postTitle" placeholder="Enter post title" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label for="postContent">Content:</label>
+                        <textarea id="postContent" placeholder="Enter post content" class="form-textarea" rows="4"></textarea>
+                    </div>
+                    <div class="operation-controls">
+                        <button onclick="createPostFromForm()" class="btn btn-success">Create Post</button>
+                        <button onclick="clearPostForm()" class="btn btn-light">Clear Form</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Post Create with Auth Tab -->
+            <div id="post-create-auth" class="operation-content">
+                <h4>🔐 Create Authenticated Post</h4>
+                <p>Create a post with authentication token (requires valid user session).</p>
+                <div class="operation-form auth-operation">
+                    <div class="form-group">
+                        <label for="postTitleAuth">Title:</label>
+                        <input type="text" id="postTitleAuth" placeholder="Enter post title" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label for="postContentAuth">Content:</label>
+                        <textarea id="postContentAuth" placeholder="Enter post content" class="form-textarea" rows="4"></textarea>
+                    </div>
+                    <div class="operation-controls">
+                        <button onclick="createPostFromFormWithAuth()" class="btn btn-success">Create Authenticated Post</button>
+                        <button onclick="clearPostAuthForm()" class="btn btn-light">Clear Form</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Post Delete Tab -->
+            <div id="post-delete" class="operation-content">
+                <h4>🗑️ Delete Post</h4>
+                <p>Remove a post from the system. Requires authentication. This action cannot be undone.</p>
+                <div class="operation-form delete-operation">
+                    <div class="form-group">
+                        <label for="deletePostId">Post ID to Delete:</label>
+                        <input type="number" id="deletePostId" placeholder="Enter post ID" class="form-input" min="1">
+                    </div>
+                    <div class="operation-controls">
+                        <button onclick="deletePostById()" class="btn btn-danger">Delete Post</button>
+                        <button onclick="clearDeletePostForm()" class="btn btn-light">Clear</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Post Actions Tab -->
+            <div id="post-actions" class="operation-content">
+                <h4>⚡ Post Actions</h4>
+                <p>View all posts with quick action buttons for easy management.</p>
+                <div class="operation-controls">
+                    <button onclick="displayPostsWithActions()" class="btn btn-info">Load Posts with Actions</button>
+                    <button onclick="refreshPostActions()" class="btn btn-light">Refresh</button>
+                </div>
+            </div>
+            
+            <div id="posts-result" class="result-box"></div>
+        </div>
+
+        <div class="demo-card">
+            <h3>Admin Dashboard</h3>
+            <div class="demo-controls">
+                <button onclick="getAdminDashboard()" class="btn btn-warning">Get Dashboard (Requires Auth)</button>
+                <button onclick="getAdminStats()" class="btn btn-warning">Get Stats (Requires Auth)</button>
+            </div>
+            <div id="admin-result" class="result-box"></div>
+        </div>
+
+        <div class="demo-card">
+            <h3>Authentication Test</h3>
+            <div class="demo-controls">
+                <button onclick="testProtected()" class="btn btn-danger">Test Protected Route</button>
+                <button onclick="testProtectedWithAuth()" class="btn btn-success">Test with Valid Token</button>
+            </div>
+            <div id="auth-result" class="result-box"></div>
+        </div>
+    </section>
+</div>
+
+
+
+    <script src="script.js"></script>
+</body>
+</html>
